@@ -59,6 +59,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,15,20,.72);backdrop-f
 .loc-switch button{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;padding:7px 13px;border-radius:9px;cursor:pointer;transition:.22s cubic-bezier(.3,.8,.3,1);font-family:inherit;}
 .loc-switch button:hover{color:var(--text);}
 .loc-switch button.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04231F;box-shadow:0 4px 14px -4px rgba(45,212,191,.6);}
+.gran-switch{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;margin-bottom:16px;flex-wrap:wrap;}
+.gran-switch button{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;padding:6px 13px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.2s;}
+.gran-switch button:hover{color:var(--text);}
+.gran-switch button.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04231F;}
 
 /* ── HERO ── */
 .hero{padding:34px 0 6px;}
@@ -82,6 +86,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,15,20,.72);backdrop-f
 .bubble .warn{color:var(--gold);font-weight:700;}
 .bubble .bad{color:var(--rose);font-weight:700;}
 .bubble hr{border:none;border-top:1px dashed #284a3e;margin:10px 0;}
+
+/* botón hacia el plan de trabajo */
+.plan-cta{display:flex;align-items:center;gap:14px;max-width:600px;margin:16px 0 6px;padding:16px 18px;border-radius:18px;text-decoration:none;color:var(--text);background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(251,191,36,.10));border:1px solid #2C5650;box-shadow:0 8px 28px -12px rgba(45,212,191,.5);transition:.22s;}
+.plan-cta:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 12px 34px -10px rgba(45,212,191,.65);}
+.plan-cta .pc-ic{font-size:23px;width:46px;height:46px;border-radius:13px;background:rgba(45,212,191,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.plan-cta .pc-tx{flex:1;display:flex;flex-direction:column;min-width:0;}
+.plan-cta .pc-tx b{font-size:15px;font-family:'Plus Jakarta Sans';}
+.plan-cta .pc-tx small{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.plan-cta .pc-ar{font-size:22px;color:var(--teal);flex-shrink:0;transition:.22s;}
+.plan-cta:hover .pc-ar{transform:translateX(4px);}
 
 /* ── TABS ── */
 .tabs{display:flex;gap:3px;margin:30px 0 20px;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
@@ -258,6 +272,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,15,20,.72);backdrop-f
         </div>
       </div>
     </div>
+    <a class="plan-cta" href="plan-de-trabajo-carlos.html" target="_blank" rel="noopener">
+      <span class="pc-ic">📋</span>
+      <span class="pc-tx"><b>¿Cómo vamos a trabajar?</b><small>Mira el plan completo: qué se conecta, tiempos, costos y equipo.</small></span>
+      <span class="pc-ar">→</span>
+    </a>
   </section>
 
   <!-- TABS -->
@@ -276,8 +295,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,15,20,.72);backdrop-f
     <div class="sec-title">Este mes · <span id="locName">Consolidado</span></div>
     <div class="kpis" id="kpiGrid"></div>
 
-    <div class="sec-title">Ingresos vs egresos · últimas 6 semanas</div>
+    <div class="sec-title">Ingresos vs egresos · <span id="granLabel">por semana</span></div>
     <div class="card">
+      <div class="gran-switch" id="granSwitch">
+        <button data-g="dia">Día</button>
+        <button class="on" data-g="semana">Semana</button>
+        <button data-g="mes">Mes</button>
+        <button data-g="anio">Año</button>
+      </div>
       <div class="chart" id="chart"></div>
       <div class="legend">
         <span><span class="dot" style="background:var(--teal)"></span>Ingresos</span>
@@ -514,13 +539,41 @@ const DATA={
     chart:[[3.9,2.8],[4.2,2.9],[3.6,3.0],[4.3,3.2],[4.2,2.9],[4.7,3.2]]}
 };
 const clp=n=>'$'+n.toLocaleString('es-CL');
+const egresos=d=>d.compras+d.nomina+d.gastos;
+let curLoc='all',curGran='semana';
+// Períodos: factores de forma (relativos) + divisor para escalar desde el mensual
+const GRAN={
+  dia:   {sub:'últimos 7 días', labels:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], div:30,
+          inF:[.78,.84,.9,1.05,1.28,1.45,1.1], outF:[.7,.95,.8,1.0,1.15,1.3,.85]},
+  semana:{sub:'por semana', labels:['S1','S2','S3','S4','S5','S6'], div:4.33,
+          inF:[.93,.98,.88,1.05,1.0,1.12], outF:[.95,1.0,1.04,1.06,.97,1.03]},
+  mes:   {sub:'por mes', labels:['Ene','Feb','Mar','Abr','May','Jun'], div:1,
+          inF:[.9,.95,.92,1.0,1.03,1.08], outF:[.92,.97,.95,1.0,1.02,1.05]},
+  anio:  {sub:'por año', labels:['2023','2024','2025','2026'], div:1/12,
+          inF:[.62,.78,.9,1.06], outF:[.66,.8,.92,1.04]}
+};
 
 function countUp(el,to,fmt){
   const dur=850,t0=performance.now();
   (function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(f);})(t0);
 }
 
+function drawChart(){
+  const d=DATA[curLoc],g=GRAN[curGran];
+  const baseIn=d.ventas/g.div,baseOut=egresos(d)/g.div;
+  const series=g.labels.map((l,i)=>[baseIn*g.inF[i],baseOut*g.outF[i]]);
+  const max=Math.max(...series.flat());
+  document.getElementById('granLabel').textContent=g.sub;
+  document.getElementById('chart').innerHTML=series.map((c,i)=>`
+    <div class="col"><div class="bars">
+      <div class="bar in" style="height:0%" data-h="${c[0]/max*100}"></div>
+      <div class="bar out" style="height:0%" data-h="${c[1]/max*100}"></div>
+    </div><div class="lab">${g.labels[i]}</div></div>`).join('');
+  setTimeout(()=>document.querySelectorAll('#chart .bar').forEach(b=>b.style.height=b.dataset.h+'%'),50);
+}
+
 function render(loc){
+  curLoc=loc;
   const d=DATA[loc];
   document.getElementById('locName').textContent=d.name;
   document.querySelectorAll('.locName2').forEach(e=>e.textContent=d.name);
@@ -532,13 +585,7 @@ function render(loc){
     <div class="kpi"><div class="ic" style="background:var(--gold-bg)">📈</div><div class="lbl">Margen</div><div class="val" data-to="${d.margen}" data-fmt="pct">0%</div><div class="delta up">saludable</div></div>`;
   document.querySelectorAll('#kpiGrid .val').forEach(el=>countUp(el,+el.dataset.to,el.dataset.fmt==='clp'?clp:(v=>v+'%')));
 
-  const max=Math.max(...d.chart.flat());
-  document.getElementById('chart').innerHTML=d.chart.map((c,i)=>`
-    <div class="col"><div class="bars">
-      <div class="bar in" style="height:0%" data-h="${c[0]/max*100}"></div>
-      <div class="bar out" style="height:0%" data-h="${c[1]/max*100}"></div>
-    </div><div class="lab">S${i+1}</div></div>`).join('');
-  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h+'%'),50));
+  drawChart();
 
   const rows=[['Ventas (ingresos)',d.ventas,100,1],['(−) Compras / insumos',-d.compras,d.compras/d.ventas*100,0],
     ['(−) Nómina',-d.nomina,d.nomina/d.ventas*100,0],['(−) Otros gastos',-d.gastos,d.gastos/d.ventas*100,0],
@@ -554,6 +601,11 @@ document.getElementById('locSwitch').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#locSwitch button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');render(b.dataset.loc);
+});
+document.getElementById('granSwitch').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#granSwitch button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');curGran=b.dataset.g;drawChart();
 });
 document.getElementById('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
