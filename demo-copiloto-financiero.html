@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copiloto Financiero · Crujientes Restobar · AetriaStudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* base — ink cálido, no navy frío */
+  --bg:#0C0F14;--bg2:#0F141A;--card:#161C24;--card2:#1B232C;--glass:rgba(28,36,46,.55);
+  --line:#232C36;--line2:#2C3742;
+  --text:#EEF2F6;--muted:#9AA8B5;--dim:#5F6E7C;
+  /* acentos armónicos: teal primario + dorado/coral cálido */
+  --teal:#2DD4BF;--teal2:#14B8A6;--teal-dk:#0C302C;
+  --emerald:#34D399;--em-bg:#0E2A22;
+  --gold:#FBBF24;--gold-bg:#2A2208;
+  --coral:#FB8B6B;--coral-bg:#2C1812;
+  --rose:#FB7185;--rose-bg:#2B1117;
+  --blue:#7DB1FB;--blue-bg:#101F33;
+  /* radios + sombras */
+  --r:20px;--r-sm:13px;--r-xs:10px;
+  --sh:0 12px 40px -12px rgba(0,0,0,.55);
+  --sh-sm:0 4px 18px -6px rgba(0,0,0,.45);
+  --glow:0 0 0 1px rgba(45,212,191,.35),0 10px 40px -10px rgba(45,212,191,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(1100px 520px at 78% -8%,rgba(45,212,191,.10),transparent 60%),
+    radial-gradient(820px 480px at 8% 4%,rgba(251,191,36,.06),transparent 55%),
+    var(--bg);
+  color:var(--text);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  letter-spacing:.1px;
+}
+h1,h2,h3,h4,.display{font-family:'Plus Jakarta Sans',sans-serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 90px;}
+
+/* ── TOP BAR ── */
+header{position:sticky;top:0;z-index:50;background:rgba(12,15,20,.72);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line);}
+.topbar{max-width:1080px;margin:0 auto;padding:13px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.logo{display:flex;align-items:center;gap:11px;}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  background:conic-gradient(from 210deg,#FBBF24,#FB8B6B,#FB7185,#2DD4BF,#FBBF24);
+  display:flex;align-items:center;justify-content:center;color:#0C0F14;font-weight:800;font-size:17px;
+  font-family:'Plus Jakarta Sans';box-shadow:0 6px 18px -6px rgba(251,139,107,.5);
+}
+.logo b{font-size:15.5px;font-weight:800;letter-spacing:-.3px;display:block;font-family:'Plus Jakarta Sans';}
+.logo span{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.4px;}
+.logo span .live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--emerald);font-weight:600;margin-left:2px;}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.loc-switch{margin-left:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px;gap:3px;}
+.loc-switch button{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;padding:7px 13px;border-radius:9px;cursor:pointer;transition:.22s cubic-bezier(.3,.8,.3,1);font-family:inherit;}
+.loc-switch button:hover{color:var(--text);}
+.loc-switch button.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04231F;box-shadow:0 4px 14px -4px rgba(45,212,191,.6);}
+
+/* ── HERO ── */
+.hero{padding:34px 0 6px;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:14px;background:var(--teal-dk);border:1px solid #144A43;padding:5px 12px;border-radius:999px;}
+.hero h1{font-size:31px;font-weight:800;letter-spacing:-1px;line-height:1.14;margin-bottom:10px;}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--teal),var(--emerald) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--muted);font-size:14.5px;max-width:600px;}
+
+/* WhatsApp digest — notificación de teléfono */
+.wa{margin:26px 0 6px;background:linear-gradient(180deg,#0F1A17,#0C1512);border:1px solid #1B3A33;border-radius:24px;padding:7px;box-shadow:var(--sh);max-width:600px;position:relative;}
+.wa::before{content:'';position:absolute;inset:0;border-radius:24px;padding:1px;background:linear-gradient(160deg,rgba(45,212,191,.4),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+.wa-inner{background:#0C1512;border-radius:18px;padding:16px 17px 18px;}
+.wa-head{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+.wa-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#25D366,#0F9D58);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 12px -4px rgba(37,211,102,.6);}
+.wa-head b{font-size:13.5px;font-weight:700;display:block;line-height:1.2;}
+.wa-head .sub{font-size:11px;color:#5E8A7C;}
+.wa-head .t{margin-left:auto;font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px;}
+.bubble{background:#16261F;border:1px solid #21392F;border-radius:6px 16px 16px 16px;padding:14px 16px;font-size:13.5px;line-height:1.68;color:#DCEFE7;}
+.bubble .hi{color:var(--teal);font-weight:700;}
+.bubble .up{color:var(--emerald);font-weight:700;}
+.bubble .warn{color:var(--gold);font-weight:700;}
+.bubble .bad{color:var(--rose);font-weight:700;}
+.bubble hr{border:none;border-top:1px dashed #284a3e;margin:10px 0;}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:3px;margin:30px 0 20px;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tabs button{background:none;border:none;color:var(--muted);font-size:13.5px;font-weight:600;font-family:inherit;padding:11px 15px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.2s;border-radius:9px 9px 0 0;}
+.tabs button:hover{color:var(--text);background:rgba(255,255,255,.03);}
+.tabs button.on{color:var(--teal);border-bottom-color:var(--teal);}
+.panel{display:none;animation:fade .4s cubic-bezier(.2,.8,.2,1);}
+.panel.on{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── KPIs ── */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;}
+.kpi{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:17px;transition:.25s;position:relative;overflow:hidden;}
+.kpi:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:var(--sh-sm);}
+.kpi .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:11px;background:var(--teal-dk);}
+.kpi .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;font-weight:600;}
+.kpi .val{font-size:23px;font-weight:800;letter-spacing:-.6px;font-family:'Plus Jakarta Sans';font-variant-numeric:tabular-nums;}
+.kpi .val.cyan{color:var(--teal);}
+.kpi .delta{font-size:11.5px;font-weight:700;margin-top:6px;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;}
+.delta.up{color:var(--emerald);background:var(--em-bg);}.delta.down{color:var(--rose);background:var(--rose-bg);}
+
+/* section + cards */
+.sec-title{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--dim);font-weight:700;margin:30px 0 13px;display:flex;align-items:center;gap:9px;}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:15px;box-shadow:var(--sh-sm);}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:12px;height:180px;padding-top:10px;border-bottom:1px solid var(--line);}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;}
+.bars{width:100%;display:flex;gap:5px;align-items:flex-end;height:100%;justify-content:center;}
+.bar{width:36%;border-radius:7px 7px 3px 3px;min-height:5px;transition:height .8s cubic-bezier(.2,.85,.25,1);}
+.bar.in{background:linear-gradient(180deg,var(--teal),var(--teal2));box-shadow:0 0 16px -4px rgba(45,212,191,.5);}
+.bar.out{background:linear-gradient(180deg,#3C4A55,#2A353E);}
+.col .lab{font-size:11px;color:var(--muted);font-weight:500;}
+.legend{display:flex;gap:20px;margin-top:15px;font-size:12px;color:var(--muted);}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px;}
+
+/* alerts */
+.alert{display:flex;gap:14px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-left-width:3px;border-radius:var(--r-sm);padding:15px 16px;margin-bottom:12px;transition:.2s;}
+.alert:hover{border-color:var(--line2);transform:translateX(2px);}
+.alert.red{border-left-color:var(--rose);}
+.alert.amber{border-left-color:var(--gold);}
+.alert.blue{border-left-color:var(--blue);}
+.alert .ai{font-size:21px;line-height:1;flex-shrink:0;margin-top:1px;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.alert.red .ai{background:var(--rose-bg);}.alert.amber .ai{background:var(--gold-bg);}.alert.blue .ai{background:var(--blue-bg);}
+.alert h4{font-size:14px;font-weight:700;margin-bottom:3px;}
+.alert p{font-size:13px;color:var(--muted);line-height:1.55;}
+.alert .imp{font-weight:700;}
+.imp.red{color:var(--rose);}.imp.amber{color:var(--gold);}.imp.green{color:var(--emerald);}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:999px;margin-top:9px;}
+.tag.red{background:var(--rose-bg);color:var(--rose);}
+.tag.amber{background:var(--gold-bg);color:var(--gold);}
+.tag.blue{background:var(--blue-bg);color:var(--blue);}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);padding:10px 11px;border-bottom:1px solid var(--line);font-weight:700;}
+.tbl td{padding:12px 11px;border-bottom:1px solid var(--line);color:var(--text);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tbody tr{transition:.15s;}
+.tbl tbody tr:hover{background:rgba(255,255,255,.025);}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;}
+.pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+.pill.bad{background:var(--rose-bg);color:var(--rose);}
+.pill.ok{background:var(--em-bg);color:var(--emerald);}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.ba .box{border-radius:var(--r);padding:18px;}
+.ba .before{background:linear-gradient(180deg,var(--rose-bg),#1A0E12);border:1px solid #3A1C22;}
+.ba .after{background:linear-gradient(180deg,var(--em-bg),#0B1C16);border:1px solid #194036;}
+.ba h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.ba .before h4{color:var(--rose);}.ba .after h4{color:var(--emerald);}
+.ba ul{list-style:none;}
+.ba li{font-size:13px;padding:6px 0 6px 24px;position:relative;color:var(--muted);}
+.ba .before li::before{content:'✕';position:absolute;left:0;color:var(--rose);font-weight:700;}
+.ba .after li::before{content:'✓';position:absolute;left:0;color:var(--emerald);font-weight:700;}
+
+/* phases */
+.phase{display:flex;gap:15px;margin-bottom:16px;}
+.phase .n{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--teal-dk),#0A2520);border:1px solid #16463F;color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Plus Jakarta Sans';}
+.phase h4{font-size:15px;margin-bottom:3px;}
+.phase p{font-size:13px;color:var(--muted);}
+.phase .when{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch;}
+.plan{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;transition:.25s;}
+.plan:hover{transform:translateY(-3px);box-shadow:var(--sh-sm);}
+.plan.feat{border-color:transparent;background:linear-gradient(180deg,#13251F,#0E1A16);box-shadow:var(--glow);}
+.plan .pn{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);font-weight:700;}
+.plan .pt{font-size:17px;font-weight:800;margin:4px 0 2px;font-family:'Plus Jakarta Sans';}
+.plan .feat-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:linear-gradient(135deg,var(--teal),var(--emerald));color:#04231F;padding:4px 10px;border-radius:999px;margin-bottom:9px;width:fit-content;}
+.plan .price{font-size:20px;font-weight:800;color:var(--teal);margin:12px 0 2px;line-height:1.2;font-family:'Plus Jakarta Sans';}
+.plan .price small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px;}
+.plan .meta{font-size:12px;color:var(--muted);margin:8px 0 2px;}
+.plan ul{list-style:none;margin-top:12px;}
+.plan li{font-size:12.5px;color:var(--muted);padding:5px 0 5px 20px;position:relative;}
+.plan li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:700;}
+
+/* CTA */
+.cta{margin-top:32px;background:radial-gradient(120% 140% at 50% 0%,#143029,#0D1A16);border:1px solid #1B463D;border-radius:24px;padding:30px 24px;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:380px;height:200px;background:radial-gradient(closest-side,rgba(45,212,191,.18),transparent);pointer-events:none;}
+.cta h3{font-size:21px;font-weight:800;margin-bottom:9px;position:relative;}
+.cta p{color:var(--muted);font-size:14px;max-width:520px;margin:0 auto 20px;position:relative;}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04231F;font-weight:800;font-size:14.5px;padding:14px 24px;border-radius:14px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;position:relative;transition:.2s;box-shadow:0 8px 24px -8px rgba(45,212,191,.6);}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(45,212,191,.7);}
+.foot{text-align:center;color:var(--dim);font-size:11.5px;margin-top:30px;line-height:1.8;}
+.mini{font-size:11.5px;color:var(--dim);margin-top:9px;line-height:1.6;}
+.time-strip{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;}
+.time-strip>div{flex:1 1 120px;text-align:center;padding:17px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+.time-strip b{display:block;font-family:'Plus Jakarta Sans';font-size:22px;font-weight:800;color:var(--teal);line-height:1.1;margin-bottom:4px;}
+.time-strip span{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;}
+.demo-badge{position:fixed;bottom:16px;right:16px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line2);color:var(--muted);font-size:11px;padding:8px 13px;border-radius:999px;z-index:60;box-shadow:var(--sh-sm);}
+
+@media(max-width:680px){
+  .kpis{grid-template-columns:1fr 1fr;}
+  .plans{grid-template-columns:1fr;}
+  .ba{grid-template-columns:1fr;}
+  .hero h1{font-size:25px;}
+  .hero{padding:26px 0 4px;}
+  .loc-switch{margin-left:0;width:100%;}
+  .loc-switch button{flex:1;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <b>Copiloto Financiero</b>
+        <span>Crujientes Restobar · by AetriaStudio <span class="live"><i></i>en vivo</span></span>
+      </div>
+    </div>
+    <div class="loc-switch" id="locSwitch">
+      <button class="on" data-loc="all">Consolidado</button>
+      <button data-loc="renca">Renca</button>
+      <button data-loc="local2">Local 2</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">✦ Demostración · datos de ejemplo</div>
+    <h1>Tu negocio, <em>leído solo</em>.<br>Sin sentarte al Excel.</h1>
+    <p>Conectamos tu Fudo y el sistema arma tu flujo de caja, vigila tus compras y te avisa lo importante cada mañana por WhatsApp. Esto es lo que verías todos los días.</p>
+
+    <!-- WHATSAPP DIGEST -->
+    <div class="wa">
+      <div class="wa-inner">
+        <div class="wa-head">
+          <div class="wa-av">💬</div>
+          <div><b>Copiloto Crujientes</b><span class="sub">en línea</span></div>
+          <span class="t">Hoy · 08:30 ✓✓</span>
+        </div>
+        <div class="bubble">
+          <span class="hi">☀️ Buenos días, Carlos.</span> Resumen de ayer (2 locales):<br>
+          Ventas <span class="up">$1.612.000</span> · Compras <span>$486.000</span> · Caja neta <span class="up">$1.126.000</span>
+          <hr>
+          <span class="warn">⚠️ Compra revisable:</span> se compró <b>Tomate 15 kg</b> el martes teniendo <b>11 kg en stock</b>. Riesgo de merma ≈ <span class="warn">$9.200</span>.<br>
+          <span class="bad">⚠️ Proveedor caro:</span> <b>Carne molida</b> a <b>$6.890/kg</b> (Don Pedro). Central la tiene a <b>$5.990</b> → estás pagando <span class="bad">+15%</span> (sobrecosto del mes ≈ <span class="bad">$72.000</span>).<br>
+          <span class="warn">📦 Stock bajo:</span> <b>Cerveza Cristal litro</b> (12 u, repone en 24). Tienes karaoke el sábado.
+          <hr>
+          Margen del mes hasta hoy: <span class="up">33%</span> 👌 ¿Quieres que arme la orden de compra sugerida?<br>
+          <span style="color:#6E8A7E;font-size:12px">⏱️ Armar esto a mano te habría tomado ~40 min. Te los devolví.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabs">
+    <button class="on" data-tab="resumen">Resumen</button>
+    <button data-tab="caja">Flujo de caja</button>
+    <button data-tab="compras">Compras</button>
+    <button data-tab="prov">Proveedores</button>
+    <button data-tab="alertas">Alertas</button>
+    <button data-tab="valor">Por qué importa</button>
+    <button data-tab="inversion">Inversión</button>
+  </div>
+
+  <!-- ============ RESUMEN ============ -->
+  <div class="panel on" id="resumen">
+    <div class="sec-title">Este mes · <span id="locName">Consolidado</span></div>
+    <div class="kpis" id="kpiGrid"></div>
+
+    <div class="sec-title">Ingresos vs egresos · últimas 6 semanas</div>
+    <div class="card">
+      <div class="chart" id="chart"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--teal)"></span>Ingresos</span>
+        <span><span class="dot" style="background:#3C4A55"></span>Egresos (compras + nómina + gastos)</span>
+      </div>
+    </div>
+
+    <div class="sec-title">Necesita tu atención</div>
+    <div class="alert red"><div class="ai">🍅</div><div><h4>Compra duplicada detectada</h4><p>Tomate 15 kg comprado con 11 kg ya en stock. <span class="imp red">~$9.200 en riesgo de merma.</span></p><span class="tag red">Compras</span></div></div>
+    <div class="alert amber"><div class="ai">🥩</div><div><h4>Proveedor 15% más caro</h4><p>Carne molida con Don Pedro vs Central. <span class="imp amber">Sobrecosto del mes ≈ $72.000.</span></p><span class="tag amber">Proveedores</span></div></div>
+  </div>
+
+  <!-- ============ FLUJO DE CAJA ============ -->
+  <div class="panel" id="caja">
+    <div class="sec-title">Flujo de caja del mes · <span class="locName2">Consolidado</span></div>
+    <div class="card">
+      <div class="scroll-x">
+      <table class="tbl">
+        <thead><tr><th>Concepto</th><th class="num">Monto</th><th class="num">% de ventas</th></tr></thead>
+        <tbody id="cfBody"></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-title" style="margin-top:0">¿Cómo se pagó? · medios de pago de compras</div>
+      <div class="scroll-x">
+      <table class="tbl">
+        <thead><tr><th>Medio</th><th class="num">Monto</th><th class="num">Compras</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Transferencia</td><td class="num">$11.240.000</td><td class="num">38</td><td><span class="pill ok">Conciliado</span></td></tr>
+          <tr><td>Tarjeta empresa</td><td class="num">$4.180.000</td><td class="num">22</td><td><span class="pill ok">Conciliado</span></td></tr>
+          <tr><td>Efectivo</td><td class="num">$3.180.000</td><td class="num">29</td><td><span class="pill bad">7 sin boleta</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="mini">⚠️ 7 compras en efectivo sin respaldo ($612.000). El Copiloto las marca para que las regularices con tu contador.</p>
+    </div>
+  </div>
+
+  <!-- ============ COMPRAS ============ -->
+  <div class="panel" id="compras">
+    <div class="sec-title">Compras de la semana · ¿qué se compró y por qué?</div>
+    <div class="card">
+      <div class="scroll-x">
+      <table class="tbl">
+        <thead><tr><th>Insumo</th><th class="num">Comprado</th><th class="num">Stock previo</th><th>Diagnóstico</th></tr></thead>
+        <tbody>
+          <tr><td>Tomate</td><td class="num">15 kg</td><td class="num">11 kg</td><td><span class="pill bad">Sobrestock</span></td></tr>
+          <tr><td>Carne molida</td><td class="num">40 kg</td><td class="num">6 kg</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td>Aceite</td><td class="num">20 L</td><td class="num">18 L</td><td><span class="pill bad">Innecesaria</span></td></tr>
+          <tr><td>Cerveza Cristal L</td><td class="num">0 u</td><td class="num">12 u</td><td><span class="pill bad">Faltó pedir</span></td></tr>
+          <tr><td>Papas</td><td class="num">50 kg</td><td class="num">4 kg</td><td><span class="pill ok">OK</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="mini">El sistema cruza cada compra de Fudo contra el stock que había ese día. Lo que antes revisabas a mano, ahora se marca solo.</p>
+    </div>
+    <div class="alert blue"><div class="ai">🤖</div><div><h4>Orden de compra sugerida (lista para enviar)</h4><p>Para el sábado de karaoke: <span class="imp">Cerveza Cristal L ×36, Papas ×30kg, Limón ×8kg.</span> Basado en tu venta histórica de los sábados. <b>No vuelve a faltar stock en noche fuerte.</b></p><span class="tag blue">Predictivo · Fase 3</span></div></div>
+  </div>
+
+  <!-- ============ PROVEEDORES ============ -->
+  <div class="panel" id="prov">
+    <div class="sec-title">Comparador de proveedores · ¿dónde conviene comprar?</div>
+    <div class="card">
+      <div class="scroll-x">
+      <table class="tbl">
+        <thead><tr><th>Insumo</th><th>Tu proveedor</th><th class="num">Tu precio</th><th class="num">Mejor precio</th><th class="num">Dif.</th></tr></thead>
+        <tbody>
+          <tr><td>Carne molida</td><td>Don Pedro</td><td class="num">$6.890</td><td class="num">$5.990 (Central)</td><td class="num"><span class="pill bad">+15%</span></td></tr>
+          <tr><td>Aceite 20L</td><td>Mayorista Sur</td><td class="num">$28.400</td><td class="num">$26.100 (Alvi)</td><td class="num"><span class="pill bad">+9%</span></td></tr>
+          <tr><td>Cerveza Cristal</td><td>Distrib. CCU</td><td class="num">$890</td><td class="num">$890</td><td class="num"><span class="pill ok">Mejor</span></td></tr>
+          <tr><td>Papas</td><td>Vega Central</td><td class="num">$620</td><td class="num">$640</td><td class="num"><span class="pill ok">Mejor</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="mini">Compara lo que tú pagas contra el historial de tus propios proveedores en Fudo. Cambiando 2 insumos ahorras <b>≈ $110.000/mes</b>.</p>
+    </div>
+  </div>
+
+  <!-- ============ ALERTAS ============ -->
+  <div class="panel" id="alertas">
+    <div class="sec-title">Centro de alertas · el Copiloto vigila por ti</div>
+    <div class="alert red"><div class="ai">🍅</div><div><h4>Compra con sobrestock</h4><p>Tomate 15 kg con 11 kg en bodega. <span class="imp red">Riesgo merma ~$9.200.</span></p><span class="tag red">Inventario</span></div></div>
+    <div class="alert red"><div class="ai">🛢️</div><div><h4>Compra innecesaria</h4><p>Aceite 20 L comprado con 18 L disponibles. <span class="imp red">$28.400 inmovilizados.</span></p><span class="tag red">Inventario</span></div></div>
+    <div class="alert amber"><div class="ai">🥩</div><div><h4>Proveedor más caro de lo normal</h4><p>Carne molida +15% vs tu mejor proveedor. <span class="imp amber">Sobrecosto mes ~$72.000.</span></p><span class="tag amber">Proveedores</span></div></div>
+    <div class="alert amber"><div class="ai">🍺</div><div><h4>Stock bajo antes de fin de semana</h4><p>Cerveza Cristal L en 12 u (reorden 24). <span class="imp amber">Sábado de karaoke proyecta alta demanda.</span></p><span class="tag amber">Inventario</span></div></div>
+    <div class="alert blue"><div class="ai">💵</div><div><h4>Compras en efectivo sin respaldo</h4><p>7 compras del mes ($612.000) sin boleta. <span class="imp">Marcadas para tu contador.</span></p><span class="tag blue">Caja</span></div></div>
+  </div>
+
+  <!-- ============ VALOR ============ -->
+  <div class="panel" id="valor">
+    <div class="sec-title">De donde estás hoy → a donde te lleva</div>
+    <div class="ba">
+      <div class="box before">
+        <h4>Hoy (manual)</h4>
+        <ul>
+          <li>Te sientas a vaciar Fudo al Excel</li>
+          <li>Descubres las compras de más cuando ya pasó</li>
+          <li>No sabes si un proveedor te subió el precio</li>
+          <li>El flujo de caja siempre va atrasado</li>
+          <li>Horas tuyas que valen para crecer, no para tipear</li>
+        </ul>
+      </div>
+      <div class="box after">
+        <h4>Con el Copiloto</h4>
+        <ul>
+          <li>El flujo de caja se arma solo, multisucursal</li>
+          <li>Te avisa la compra rara el mismo día</li>
+          <li>Comparador de proveedores siempre activo</li>
+          <li>Digest por WhatsApp cada mañana</li>
+          <li>Tú decides; el sistema hace el trabajo sucio</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-title">Tiempo que recuperas</div>
+    <div class="card">
+      <div class="time-strip">
+        <div><b>~40 min</b><span>al día</span></div>
+        <div><b>~5 h</b><span>a la semana</span></div>
+        <div><b>~20 h</b><span>al mes</span></div>
+        <div><b>~6 semanas</b><span>al año</span></div>
+      </div>
+      <p class="mini">Horas tuyas, de dueño, que hoy se van en tipear y revisar. El Copiloto te las devuelve para vender, atender el local y crecer — que es donde tu tiempo vale de verdad.</p>
+    </div>
+
+    <div class="sec-title">Cómo lo construimos · por fases</div>
+    <div class="card">
+      <div class="phase"><div class="n">1</div><div><div class="when">Mata el Excel</div><h4>Flujo de caja automático</h4><p>Conexión Fudo → base de datos → flujo de caja consolidado de los 2 locales. Solo esto ya te devuelve tus horas.</p></div></div>
+      <div class="phase"><div class="n">2</div><div><div class="when">Inteligencia</div><h4>Compras + proveedores + WhatsApp</h4><p>Punto de reorden, alerta de compra redundante, comparador de proveedores y el digest diario.</p></div></div>
+      <div class="phase"><div class="n">3</div><div><div class="when">Predictivo</div><h4>Te adelanta el futuro</h4><p>Proyección de caja, orden de compra sugerida y alerta de margen por plato.</p></div></div>
+    </div>
+
+    <div class="cta">
+      <h3>Esto es una maqueta. Tu negocio puede tenerlo de verdad.</h3>
+      <p>Con tus datos reales de Fudo, este panel cobra vida en días. Sentémonos 30 min y armamos la Fase 1.</p>
+      <a class="btn" href="https://wa.me/56968171774?text=Quiero%20ver%20el%20Copiloto%20Financiero%20para%20Crujientes" target="_blank">💬 Hablémoslo por WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ============ INVERSIÓN ============ -->
+  <div class="panel" id="inversion">
+    <div class="card" style="border-color:#1B463D;background:linear-gradient(180deg,#101D19,#0C1512)">
+      <h4 style="font-size:16px;margin-bottom:7px;">Carlos, esto nace de lo que ya tienes 🤝</h4>
+      <p style="color:var(--muted);font-size:13.5px;">Ya usas Fudo y ahí están todos tus datos. No te pido cambiar nada ni partir de cero. Acá tienes los números reales, sin letra chica — para que decidas con todo a la vista.</p>
+    </div>
+
+    <div class="sec-title">1 · Lo que cuesta tenerlo funcionando (al mes)</div>
+    <div class="card">
+      <div class="scroll-x">
+      <table class="tbl">
+        <thead><tr><th>Componente</th><th class="num">Al arrancar</th><th class="num">Versión completa</th></tr></thead>
+        <tbody>
+          <tr><td>Servidor de datos</td><td class="num">$0</td><td class="num">~$24.000</td></tr>
+          <tr><td>Hosting del panel</td><td class="num">$0</td><td class="num">~$19.000</td></tr>
+          <tr><td>Aviso diario por WhatsApp</td><td class="num">~$300</td><td class="num">~$300</td></tr>
+          <tr><td>IA que redacta el aviso</td><td class="num">~$2.000</td><td class="num">~$4.000</td></tr>
+          <tr style="font-weight:800"><td style="color:var(--teal)">Total nube / mes</td><td class="num" style="color:var(--teal)">$0 – 25.000</td><td class="num" style="color:var(--teal)">~$50 – 70.000</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="mini">💡 Tu <b>Fudo ya está pagado</b> — por eso esto es posible. Lo único que podría sumar de tu lado: si aún no estás en <b>Plan Pro</b> ($52.500/local), la conexión (API) lo requiere. Es tu sistema, solo lo aprovechamos.</p>
+    </div>
+
+    <div class="sec-title">2 · Hasta dónde llegar — tú eliges</div>
+    <div class="plans">
+      <div class="plan">
+        <div class="pn">Nivel 1</div>
+        <div class="pt">Panel que se llena solo</div>
+        <div class="price">$490.000<small>pago único (setup)</small></div>
+        <div class="meta">+ $50.000/mes · listo en 1–2 semanas</div>
+        <ul><li>Flujo de caja consolidado 2 locales</li><li>Se actualiza solo desde Fudo</li><li>Adiós al Excel manual</li></ul>
+      </div>
+      <div class="plan feat">
+        <div class="feat-badge">★ Recomendado</div>
+        <div class="pn">Nivel 2</div>
+        <div class="pt">El Copiloto</div>
+        <div class="price">$1.490.000<small>pago único · precio fundador</small></div>
+        <div class="meta">+ $120.000/mes · listo en 4–6 semanas</div>
+        <ul><li>Todo lo del Nivel 1</li><li>Alertas de compra repetida</li><li>Comparador de proveedores</li><li>Aviso diario por WhatsApp</li></ul>
+      </div>
+      <div class="plan">
+        <div class="pn">Nivel 3</div>
+        <div class="pt">Copiloto Predictivo</div>
+        <div class="price">+$990.000<small>sobre el Nivel 2</small></div>
+        <div class="meta">+ $50.000/mes · +2–3 semanas</div>
+        <ul><li>Proyección de caja</li><li>Orden de compra sugerida</li><li>Alerta de margen por plato</li></ul>
+      </div>
+    </div>
+
+    <div class="sec-title">3 · Lo que ya encontramos solo en esta maqueta</div>
+    <div class="card" style="border-color:#194036;background:linear-gradient(180deg,var(--em-bg),#0B1C16)">
+      <div class="scroll-x">
+      <table class="tbl">
+        <tbody>
+          <tr><td>Proveedor de carne 15% más caro</td><td class="num" style="color:var(--emerald);font-weight:700">$72.000/mes</td></tr>
+          <tr><td>Cambiando 2 insumos de proveedor</td><td class="num" style="color:var(--emerald);font-weight:700">$110.000/mes</td></tr>
+          <tr><td>Merma evitada por compras de más</td><td class="num" style="color:var(--emerald);font-weight:700">+ variable</td></tr>
+          <tr><td>Tus horas de Excel recuperadas</td><td class="num" style="color:var(--emerald);font-weight:700">no tiene precio</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="mini" style="color:#9FE3C8">Solo en ahorros visibles, el Copiloto <b>se paga solo en 1–2 meses</b>.</p>
+    </div>
+
+    <div class="sec-title">4 · Para ser honesto: qué se necesita de tu lado</div>
+    <div class="alert blue"><div class="ai">①</div><div><h4>Plan Pro de Fudo en ambos locales</h4><p>Es lo que abre la conexión (API). Si ya lo tienes, partimos altiro.</p></div></div>
+    <div class="alert blue"><div class="ai">②</div><div><h4>Hacer los conteos de inventario en Fudo</h4><p>El "¿por qué compré de más?" solo funciona si el stock está registrado. <span class="imp">Ningún sistema lo adivina.</span></p></div></div>
+    <div class="alert blue"><div class="ai">③</div><div><h4>Cargar las compras dentro de Fudo</h4><p>No en un Excel aparte. Si ya lo haces, perfecto.</p></div></div>
+
+    <div class="cta">
+      <h3>Mi propuesta honesta, Carlos</h3>
+      <p>Partamos por el <b>Nivel 1 como piloto</b> ($490.000). Cuando veas tu flujo de caja armándose solo, decides si subimos al Copiloto completo. Cero riesgo para ti.</p>
+      <a class="btn" href="https://wa.me/56968171774?text=Quiero%20partir%20con%20el%20piloto%20del%20Copiloto%20Financiero" target="_blank">💬 Conversémoslo</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    Maqueta de demostración · datos de ejemplo, no reales.<br>
+    Copiloto Financiero para Crujientes Restobar · <b>AetriaStudio</b> · 2026
+  </div>
+
+</div>
+
+<div class="demo-badge">🧪 Demo · datos de ejemplo</div>
+
+<script>
+const DATA={
+  all:{name:'Consolidado',ventas:48200000,compras:18600000,nomina:9400000,gastos:4100000,caja:16100000,margen:33,dv:'+8%',dc:'+12%',dk:'+5%',
+    chart:[[10.8,7.2],[11.4,7.6],[10.2,7.9],[12.1,8.0],[11.6,7.4],[12.8,7.8]]},
+  renca:{name:'Renca (Av. D. Santa María 4148)',ventas:30100000,compras:11400000,nomina:5600000,gastos:2400000,caja:10700000,margen:36,dv:'+11%',dc:'+9%',dk:'+7%',
+    chart:[[6.9,4.4],[7.2,4.7],[6.6,4.9],[7.8,4.8],[7.4,4.5],[8.1,4.6]]},
+  local2:{name:'Local 2',ventas:18100000,compras:7200000,nomina:3800000,gastos:1700000,caja:5400000,margen:30,dv:'+4%',dc:'+16%',dk:'+1%',
+    chart:[[3.9,2.8],[4.2,2.9],[3.6,3.0],[4.3,3.2],[4.2,2.9],[4.7,3.2]]}
+};
+const clp=n=>'$'+n.toLocaleString('es-CL');
+
+function countUp(el,to,fmt){
+  const dur=850,t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(f);})(t0);
+}
+
+function render(loc){
+  const d=DATA[loc];
+  document.getElementById('locName').textContent=d.name;
+  document.querySelectorAll('.locName2').forEach(e=>e.textContent=d.name);
+
+  document.getElementById('kpiGrid').innerHTML=`
+    <div class="kpi"><div class="ic">💰</div><div class="lbl">Ventas</div><div class="val" data-to="${d.ventas}" data-fmt="clp">$0</div><div class="delta up">▲ ${d.dv}</div></div>
+    <div class="kpi"><div class="ic">🛒</div><div class="lbl">Compras</div><div class="val" data-to="${d.compras}" data-fmt="clp">$0</div><div class="delta down">▲ ${d.dc}</div></div>
+    <div class="kpi"><div class="ic" style="background:var(--em-bg)">✅</div><div class="lbl">Caja neta</div><div class="val cyan" data-to="${d.caja}" data-fmt="clp">$0</div><div class="delta up">▲ ${d.dk}</div></div>
+    <div class="kpi"><div class="ic" style="background:var(--gold-bg)">📈</div><div class="lbl">Margen</div><div class="val" data-to="${d.margen}" data-fmt="pct">0%</div><div class="delta up">saludable</div></div>`;
+  document.querySelectorAll('#kpiGrid .val').forEach(el=>countUp(el,+el.dataset.to,el.dataset.fmt==='clp'?clp:(v=>v+'%')));
+
+  const max=Math.max(...d.chart.flat());
+  document.getElementById('chart').innerHTML=d.chart.map((c,i)=>`
+    <div class="col"><div class="bars">
+      <div class="bar in" style="height:0%" data-h="${c[0]/max*100}"></div>
+      <div class="bar out" style="height:0%" data-h="${c[1]/max*100}"></div>
+    </div><div class="lab">S${i+1}</div></div>`).join('');
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h+'%'),50));
+
+  const rows=[['Ventas (ingresos)',d.ventas,100,1],['(−) Compras / insumos',-d.compras,d.compras/d.ventas*100,0],
+    ['(−) Nómina',-d.nomina,d.nomina/d.ventas*100,0],['(−) Otros gastos',-d.gastos,d.gastos/d.ventas*100,0],
+    ['= Caja neta',d.caja,d.caja/d.ventas*100,1]];
+  document.getElementById('cfBody').innerHTML=rows.map(r=>{
+    const s=r[3];return `<tr style="${s?'font-weight:800':''}"><td style="${s?'color:var(--teal)':''}">${r[0]}</td>
+      <td class="num" style="${s?'color:var(--teal)':''}">${r[1]<0?'−'+clp(-r[1]):clp(r[1])}</td>
+      <td class="num">${Math.round(r[2])}%</td></tr>`;
+  }).join('');
+}
+
+document.getElementById('locSwitch').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#locSwitch button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');render(b.dataset.loc);
+});
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.tab).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+render('all');
+</script>
+</body>
+</html>

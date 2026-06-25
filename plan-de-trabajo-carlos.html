@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Trabajo · Copiloto Financiero · Crujientes Restobar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0F14;--bg2:#0F141A;--card:#161C24;--line:#232C36;--line2:#2C3742;
+  --text:#EEF2F6;--muted:#9AA8B5;--dim:#5F6E7C;
+  --teal:#2DD4BF;--teal2:#14B8A6;--teal-dk:#0C302C;
+  --emerald:#34D399;--em-bg:#0E2A22;--gold:#FBBF24;--gold-bg:#2A2208;
+  --rose:#FB7185;--rose-bg:#2B1117;--blue:#7DB1FB;--blue-bg:#101F33;
+  --r:20px;--r-sm:13px;--sh-sm:0 4px 18px -6px rgba(0,0,0,.45);
+  --glow:0 0 0 1px rgba(45,212,191,.35),0 10px 40px -10px rgba(45,212,191,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:radial-gradient(1100px 520px at 78% -8%,rgba(45,212,191,.10),transparent 60%),radial-gradient(820px 480px at 8% 4%,rgba(251,191,36,.06),transparent 55%),var(--bg);
+  color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:.1px;
+}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 90px;}
+
+/* topbar */
+header{position:sticky;top:0;z-index:50;background:rgba(12,15,20,.72);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line);}
+.topbar{max-width:920px;margin:0 auto;padding:13px 18px;display:flex;align-items:center;gap:11px;}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 210deg,#FBBF24,#FB8B6B,#FB7185,#2DD4BF,#FBBF24);display:flex;align-items:center;justify-content:center;color:#0C0F14;font-weight:800;font-size:17px;font-family:'Plus Jakarta Sans';box-shadow:0 6px 18px -6px rgba(251,139,107,.5);}
+.topbar b{font-size:15.5px;font-weight:800;letter-spacing:-.3px;display:block;font-family:'Plus Jakarta Sans';}
+.topbar span{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.4px;}
+
+/* hero */
+.hero{padding:38px 0 8px;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:14px;background:var(--teal-dk);border:1px solid #144A43;padding:5px 12px;border-radius:999px;}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.16;margin-bottom:10px;}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--teal),var(--emerald) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--muted);font-size:15px;max-width:640px;}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--dim);}
+.meta-row b{color:var(--muted);font-weight:600;}
+
+/* sections */
+.sec-title{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--dim);font-weight:700;margin:38px 0 15px;display:flex;align-items:center;gap:10px;}
+.sec-title .nbox{width:24px;height:24px;border-radius:8px;background:var(--teal-dk);border:1px solid #16463F;color:var(--teal);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans';}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:15px;box-shadow:var(--sh-sm);}
+.lead{font-size:15px;color:var(--muted);}
+.lead b{color:var(--text);}
+
+/* flow diagram */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;justify-content:center;}
+.node{flex:1 1 140px;max-width:190px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r-sm);padding:15px 12px;text-align:center;}
+.node.hi{border-color:transparent;background:linear-gradient(180deg,#13251F,#0E1A16);box-shadow:var(--glow);}
+.node .nic{font-size:24px;margin-bottom:8px;}
+.node h4{font-size:13.5px;margin-bottom:3px;}
+.node p{font-size:11.5px;color:var(--dim);line-height:1.45;}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:20px;flex:0 0 auto;}
+.flow-note{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:16px;font-size:12.5px;color:var(--emerald);background:var(--em-bg);border:1px solid #194036;border-radius:999px;padding:8px 16px;width:fit-content;margin-left:auto;margin-right:auto;}
+.split{display:flex;flex-direction:column;gap:8px;flex:1 1 150px;max-width:200px;}
+
+/* timeline */
+.tl{position:relative;border-left:2px solid var(--line2);margin-left:8px;padding-left:26px;}
+.tl-item{position:relative;padding-bottom:22px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item .dot{position:absolute;left:-35px;top:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;}
+.tl-item .dot::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);}
+.tl-item.done .dot{background:var(--teal);}
+.tl-week{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);}
+.tl-item h4{font-size:15px;margin:2px 0 3px;}
+.tl-item p{font-size:13px;color:var(--muted);}
+.tl-item .chip{display:inline-block;font-size:10.5px;font-weight:700;background:var(--gold-bg);color:var(--gold);padding:2px 8px;border-radius:999px;margin-top:6px;}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);padding:10px 11px;border-bottom:1px solid var(--line);font-weight:700;}
+.tbl td{padding:13px 11px;border-bottom:1px solid var(--line);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;}
+.tbl .feat td{background:rgba(45,212,191,.05);}
+.tbl b.t{color:var(--teal);}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;}
+
+/* org */
+.org-top{text-align:center;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04231F;font-weight:800;border-radius:var(--r-sm);padding:13px;font-family:'Plus Jakarta Sans';max-width:340px;margin:0 auto 10px;box-shadow:0 8px 24px -8px rgba(45,212,191,.5);}
+.org-link{width:2px;height:18px;background:var(--line2);margin:0 auto;}
+.org-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.org-col{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:18px;}
+.org-col h4{font-size:14px;margin-bottom:3px;}
+.org-col .who{font-size:11.5px;color:var(--dim);margin-bottom:14px;}
+.role{display:flex;gap:11px;padding:9px 0;border-top:1px solid var(--line);}
+.role:first-of-type{border-top:none;}
+.role .ri{font-size:17px;flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--teal-dk);display:flex;align-items:center;justify-content:center;}
+.role .rt{font-size:13px;font-weight:700;}
+.role .rd{font-size:12px;color:var(--muted);line-height:1.45;}
+
+/* checklist */
+.chk{display:flex;gap:13px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--r-sm);padding:14px 16px;margin-bottom:11px;}
+.chk .ci{width:30px;height:30px;border-radius:9px;background:var(--blue-bg);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Plus Jakarta Sans';}
+.chk h4{font-size:14px;margin-bottom:2px;}
+.chk p{font-size:13px;color:var(--muted);}
+.chk .imp{color:var(--text);font-weight:600;}
+
+/* how we work cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.mini-card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;}
+.mini-card .mi{font-size:20px;margin-bottom:8px;}
+.mini-card h4{font-size:14px;margin-bottom:4px;}
+.mini-card p{font-size:12.5px;color:var(--muted);}
+
+/* cta */
+.cta{margin-top:34px;background:radial-gradient(120% 140% at 50% 0%,#143029,#0D1A16);border:1px solid #1B463D;border-radius:24px;padding:32px 24px;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:380px;height:200px;background:radial-gradient(closest-side,rgba(45,212,191,.18),transparent);}
+.cta h3{font-size:21px;font-weight:800;margin-bottom:9px;position:relative;}
+.cta p{color:var(--muted);font-size:14px;max-width:520px;margin:0 auto 20px;position:relative;}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04231F;font-weight:800;font-size:14.5px;padding:14px 24px;border-radius:14px;text-decoration:none;position:relative;transition:.2s;box-shadow:0 8px 24px -8px rgba(45,212,191,.6);}
+.btn:hover{transform:translateY(-2px);}
+.foot{text-align:center;color:var(--dim);font-size:11.5px;margin-top:30px;line-height:1.8;}
+.mini{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6;}
+
+@media(max-width:680px){
+  .hero h1{font-size:24px;}
+  .org-cols,.grid2{grid-template-columns:1fr;}
+  .flow{flex-direction:column;align-items:stretch;}
+  .node,.split{max-width:none;}
+  .arrow{transform:rotate(90deg);padding:2px 0;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo-mark">C</div>
+    <div><b>Plan de Trabajo</b><span>Copiloto Financiero · Crujientes Restobar × AetriaStudio</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">✦ Cómo haremos el trabajo</div>
+    <h1>Carlos, así vamos a <em>automatizar tu flujo de caja</em> — paso a paso y sin sorpresas.</h1>
+    <p>Este documento te explica, en simple: qué se conecta con qué, cómo será todo, cuánto demora, cuánto cuesta y quién hace cada cosa. La idea es que entiendas el plan completo antes de partir.</p>
+    <div class="meta-row">
+      <span><b>Para:</b> Carlos · Crujientes Restobar (2 locales, Renca)</span>
+      <span><b>De:</b> AetriaStudio</span>
+      <span><b>Base:</b> tu sistema Fudo actual</span>
+    </div>
+  </section>
+
+  <!-- 1. QUÉ SE CONECTA CON QUÉ -->
+  <div class="sec-title"><span class="nbox">1</span> Qué se conecta con qué</div>
+  <div class="card">
+    <p class="lead" style="margin-bottom:18px">Tu <b>Fudo</b> ya guarda todo: ventas, compras, inventario. Nosotros ponemos un "puente" que <b>lee</b> esos datos, los ordena en tu propia nube, y de ahí salen dos cosas: tu <b>panel</b> y tu <b>aviso diario por WhatsApp</b>. Tú no cambias nada de cómo trabajas hoy.</p>
+    <div class="flow">
+      <div class="node"><div class="nic">🍽️</div><h4>Fudo</h4><p>Donde ya cargas ventas, compras e inventario</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="nic">🔌</div><h4>Conector seguro</h4><p>Lee tus datos automáticamente (no los modifica)</p></div>
+      <div class="arrow">→</div>
+      <div class="node hi"><div class="nic">🗄️</div><h4>Tu base de datos</h4><p>Tu nube privada, ordena y cruza todo</p></div>
+      <div class="arrow">→</div>
+      <div class="split">
+        <div class="node"><div class="nic">📊</div><h4>Tu panel</h4><p>Flujo de caja, compras y proveedores</p></div>
+        <div class="node"><div class="nic">💬</div><h4>WhatsApp</h4><p>Aviso diario con lo importante</p></div>
+      </div>
+    </div>
+    <div class="flow-note">🔒 El conector solo LEE tu Fudo. Nunca borra ni cambia tus datos.</div>
+    <p class="mini">Opcional, más adelante: sumar el dato de <b>sueldos</b> (de tu sistema de personal) y los <b>movimientos del banco</b>, para que el flujo de caja sea 100% completo sin que toques nada.</p>
+  </div>
+
+  <!-- 2. CÓMO SERÁ TODO -->
+  <div class="sec-title"><span class="nbox">2</span> Cómo será todo (en simple)</div>
+  <div class="grid2">
+    <div class="mini-card"><div class="mi">🤖</div><h4>Automático</h4><p>Una vez conectado, el panel se actualiza solo todos los días. No tienes que vaciar nada a un Excel nunca más.</p></div>
+    <div class="mini-card"><div class="mi">📱</div><h4>Desde tu celular</h4><p>Lo abres donde estés. Y si no quieres ni abrirlo, el resumen te llega por WhatsApp cada mañana.</p></div>
+    <div class="mini-card"><div class="mi">🏪</div><h4>Tus 2 locales juntos</h4><p>Ves cada local por separado o todo consolidado, con un solo toque.</p></div>
+    <div class="mini-card"><div class="mi">🔔</div><h4>Te avisa, no te hace buscar</h4><p>Compra repetida, proveedor caro, stock bajo: el sistema te lo dice. Tú solo decides.</p></div>
+  </div>
+
+  <!-- 3. TIEMPOS DE INTEGRACIÓN -->
+  <div class="sec-title"><span class="nbox">3</span> Tiempos de integración</div>
+  <div class="card">
+    <p class="lead" style="margin-bottom:20px">Trabajamos <b>por etapas</b>, y cada etapa te entrega algo que ya funciona. El Copiloto completo está listo en <b>4 a 6 semanas</b>. Si quieres solo el flujo de caja primero, lo tienes en <b>1 a 2 semanas</b>.</p>
+    <div class="tl">
+      <div class="tl-item"><div class="dot"></div><div class="tl-week">Semana 0 · Arranque</div><h4>Reunión + accesos</h4><p>Definimos qué quieres ver, y conectamos los accesos de tu Fudo. Aquí confirmamos el Plan Pro y que el inventario esté al día.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="tl-week">Semana 1 · Conexión</div><h4>Puente Fudo → tu nube</h4><p>Dejamos el conector leyendo tus datos y revisamos que todo cuadre con lo que ves en Fudo.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="tl-week">Semana 2 · Primera entrega</div><h4>Flujo de caja consolidado funcionando ✅</h4><p>Ya ves tus 2 locales y tu caja real, automático. <span class="chip">Aquí ya se acabó el Excel a mano</span></p></div>
+      <div class="tl-item"><div class="dot"></div><div class="tl-week">Semana 3–4 · Inteligencia</div><h4>Compras + comparador de proveedores</h4><p>Activamos las alertas de compra repetida y la comparación de precios entre tus proveedores.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="tl-week">Semana 4–5 · WhatsApp</div><h4>Aviso diario automático</h4><p>El resumen de cada mañana empieza a llegarte a tu WhatsApp.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="tl-week">Semana 5–6 · Afinado</div><h4>Pruebas reales + te enseñamos a usarlo</h4><p>Ajustamos con tus datos reales y te dejamos cómodo manejándolo. Entregado y andando.</p></div>
+    </div>
+  </div>
+
+  <!-- 4. COSTOS -->
+  <div class="sec-title"><span class="nbox">4</span> Costos, claros</div>
+  <div class="card">
+    <div class="scroll-x">
+    <table class="tbl">
+      <thead><tr><th>Opción</th><th>Qué incluye</th><th class="num">Pago único</th><th class="num">Mensual</th><th class="num">Tiempo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Nivel 1</b><br><span style="color:var(--dim);font-size:12px">Panel que se llena solo</span></td><td>Flujo de caja consolidado, automático desde Fudo</td><td class="num">$490.000</td><td class="num">$50.000</td><td class="num">1–2 sem</td></tr>
+        <tr class="feat"><td><b class="t">Nivel 2 ★</b><br><span style="color:var(--dim);font-size:12px">El Copiloto</span></td><td>Todo lo anterior + alertas de compra, comparador de proveedores y aviso por WhatsApp</td><td class="num"><b class="t">$1.490.000</b></td><td class="num"><b class="t">$120.000</b></td><td class="num">4–6 sem</td></tr>
+        <tr><td><b>Nivel 3</b><br><span style="color:var(--dim);font-size:12px">Predictivo</span></td><td>Proyección de caja + orden de compra sugerida + margen por plato</td><td class="num">+$990.000</td><td class="num">+$50.000</td><td class="num">+2–3 sem</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="mini">🏷️ Valores <b>cerrados, precio fundador</b> (primer cliente) — sin rangos.</p>
+    <p class="mini">💡 El "mensual" cubre el funcionamiento en la nube (servidor + WhatsApp + mejoras + soporte). Tu <b>Fudo ya está pagado</b>; lo único extra de tu lado sería pasar a <b>Plan Pro</b> ($52.500/local) si aún no lo tienes, porque es el que habilita la conexión.</p>
+    <p class="mini" style="color:var(--emerald)">✅ Solo en esta maqueta ya detectamos ~$182.000/mes en ahorros posibles. El Copiloto <b>se paga solo en 1–2 meses</b>.</p>
+    <p class="mini">⏱️ Y te libera <b>~20 horas al mes</b> (≈ 6 semanas al año) de tu propio tiempo — el de dueño, que vale para crecer, no para tipear en un Excel.</p>
+  </div>
+
+  <!-- 5. ORGANIGRAMA -->
+  <div class="sec-title"><span class="nbox">5</span> Quién hace qué (organigrama)</div>
+  <div class="org-top">Proyecto: Copiloto Financiero Crujientes</div>
+  <div class="org-link"></div>
+  <div class="org-cols">
+    <div class="org-col">
+      <h4>🛠️ AetriaStudio — nosotros</h4>
+      <div class="who">Coordinado por Saúl, con un equipo de especialistas (varios potenciados por IA)</div>
+      <div class="role"><div class="ri">👤</div><div><div class="rt">Saúl · Líder y tu contraparte</div><div class="rd">La persona con quien hablas siempre. Coordina todo y responde por el resultado.</div></div></div>
+      <div class="role"><div class="ri">🔌</div><div><div class="rt">Integración técnica</div><div class="rd">Conecta tu Fudo con tu nube y construye el panel.</div></div></div>
+      <div class="role"><div class="ri">🎨</div><div><div class="rt">Diseño y experiencia</div><div class="rd">Que sea bonito y fácil de usar para ti.</div></div></div>
+      <div class="role"><div class="ri">🔒</div><div><div class="rt">Seguridad</div><div class="rd">Que tus datos y los de tu negocio estén protegidos.</div></div></div>
+      <div class="role"><div class="ri">🧪</div><div><div class="rt">Control de calidad + soporte</div><div class="rd">Que no falle, y que tengas ayuda después de entregado.</div></div></div>
+    </div>
+    <div class="org-col">
+      <h4>🏪 Crujientes — tu lado</h4>
+      <div class="who">Lo mínimo de tu parte para que esto funcione</div>
+      <div class="role"><div class="ri">👤</div><div><div class="rt">Carlos · Decisiones</div><div class="rd">Apruebas cada etapa y nos dices qué quieres ver. Nada técnico.</div></div></div>
+      <div class="role"><div class="ri">📦</div><div><div class="rt">Encargado de Fudo</div><div class="rd">Tu gente que carga compras e inventario en Fudo (como ya lo hacen). De ahí sale el dato.</div></div></div>
+      <div class="role"><div class="ri">🧾</div><div><div class="rt">Tu contador (opcional)</div><div class="rd">Recibe las compras que el sistema marca para regularizar.</div></div></div>
+    </div>
+  </div>
+
+  <!-- 6. CÓMO TRABAJAMOS -->
+  <div class="sec-title"><span class="nbox">6</span> Cómo trabajamos contigo</div>
+  <div class="grid2">
+    <div class="mini-card"><div class="mi">🪜</div><h4>Por etapas, sin amarres</h4><p>Cada etapa te entrega algo que funciona. Si no te convence, no seguimos. Cero riesgo.</p></div>
+    <div class="mini-card"><div class="mi">✅</div><h4>Tú apruebas antes de avanzar</h4><p>No pasamos a la siguiente etapa sin tu visto bueno.</p></div>
+    <div class="mini-card"><div class="mi">💬</div><h4>Una sola contraparte</h4><p>Hablas siempre con Saúl. Sin pasarte de persona en persona.</p></div>
+    <div class="mini-card"><div class="mi">🤝</div><h4>Es tuyo</h4><p>La nube, los datos y el panel quedan a tu nombre. Nosotros lo construimos y lo mantenemos.</p></div>
+  </div>
+
+  <!-- 7. LO QUE NECESITAMOS DE TI -->
+  <div class="sec-title"><span class="nbox">7</span> Lo que necesitamos de tu lado</div>
+  <div class="chk"><div class="ci">1</div><div><h4>Plan Pro de Fudo en ambos locales</h4><p>Es lo que abre la conexión. Si ya lo tienes, partimos altiro.</p></div></div>
+  <div class="chk"><div class="ci">2</div><div><h4>Que se cuente el inventario en Fudo</h4><p>La alerta "compraste de más" solo funciona si el stock está registrado. <span class="imp">Ningún sistema lo adivina.</span></p></div></div>
+  <div class="chk"><div class="ci">3</div><div><h4>Cargar las compras dentro de Fudo</h4><p>No en un Excel aparte. Si ya lo haces, perfecto.</p></div></div>
+  <div class="chk"><div class="ci">4</div><div><h4>Una copia del Excel que llenas hoy</h4><p>Es el mapa exacto de lo que quieres ver. Lo copiamos, pero automático.</p></div></div>
+
+  <div class="cta">
+    <h3>¿Partimos, Carlos?</h3>
+    <p>Mi propuesta: arrancamos con el <b>Nivel 1 como piloto</b>. En 1–2 semanas ves tu flujo de caja armándose solo, y de ahí decides si subimos al Copiloto completo.</p>
+    <a class="btn" href="https://wa.me/56968171774?text=Carlos%3A%20le%C3%AD%20el%20plan%2C%20conversemos%20el%20piloto" target="_blank">💬 Conversémoslo</a>
+  </div>
+
+  <div class="foot">
+    Plan de trabajo · Copiloto Financiero para Crujientes Restobar<br>
+    <b>AetriaStudio</b> · 2026 · Documento explicativo, valores estimados sujetos a alcance final.
+  </div>
+
+</div>
+</body>
+</html>
